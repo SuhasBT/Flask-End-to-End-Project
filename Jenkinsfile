@@ -37,11 +37,33 @@ pipeline {
                 bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
             }
         }
+
+        stage('Tag Latest') {
+            steps {
+                bat '''
+                docker tag %IMAGE_NAME%:%IMAGE_TAG% %IMAGE_NAME%:latest
+                docker push %IMAGE_NAME%:latest
+                '''
+            }
+        }
+
+        stage('Deploy Container') {
+            steps {
+                bat '''
+                docker stop flask-container 2>nul
+                docker rm flask-container 2>nul
+
+                docker pull %IMAGE_NAME%:latest
+
+                docker run -d --name flask-container -p 5000:5000 %IMAGE_NAME%:latest
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build and Push Successful!'
+            echo 'Build, Push and Deploy Successful!'
         }
 
         failure {
