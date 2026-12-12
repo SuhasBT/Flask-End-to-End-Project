@@ -27,7 +27,7 @@ pipeline {
                         passwordVariable: 'DOCKER_PASS'
                     )
                 ]) {
-                    bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
+                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
                 }
             }
         }
@@ -43,6 +43,7 @@ pipeline {
         success {
             echo 'Build and Push Successful!'
         }
+
         failure {
             echo 'Pipeline Failed!'
         }
