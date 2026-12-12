@@ -55,7 +55,7 @@ pipeline {
 
                 docker pull %IMAGE_NAME%:latest
 
-                docker run -d --name flask-container -p 5000:5000 %IMAGE_NAME%:latest
+                docker run -d --name flask-container -p 5021:5021 %IMAGE_NAME%:latest
                 '''
             }
         }
